@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>我的信息 - 个人成长网站</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* 个人信息页特定样式 */
+        .profile-container {
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: var(--spacing-sm) 0;
+            margin-bottom: var(--spacing-lg);
+            font-weight: var(--font-weight-medium);
+            transition: all var(--transition-normal);
+        }
+        
+        .back-btn:hover {
+            color: var(--primary-hover);
+            transform: translateX(-2px);
+        }
+        
+        .profile-header {
+            background: linear-gradient(135deg, var(--primary-color) 0%, var(--accent-color) 100%);
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+        }
+        
+        .profile-header h1 {
+            font-size: var(--font-size-xxl);
+            font-weight: var(--font-weight-light);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .profile-header p {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+        }
+        
+        .profile-card {
+            background: var(--background-primary);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-lg);
+            overflow: hidden;
+        }
+        
+        .avatar-section {
+            text-align: center;
+            padding: var(--spacing-3xl) var(--spacing-xl) var(--spacing-xl);
+            background: linear-gradient(to bottom, var(--background-secondary), var(--background-primary));
+        }
+        
+        .avatar {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 4px solid white;
+            box-shadow: var(--shadow-md);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .nickname {
+            font-size: var(--font-size-xl);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+        }
+        
+        .signature {
+            color: var(--text-secondary);
+            font-style: italic;
+            font-size: var(--font-size-base);
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: var(--spacing-lg);
+            padding: var(--spacing-xl);
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-md);
+            padding: var(--spacing-lg);
+            background: var(--background-secondary);
+            border-radius: var(--border-radius);
+            transition: all var(--transition-normal);
+        }
+        
+        .info-item:hover {
+            transform: translateY(-2px);
+            box-shadow: var(--shadow-md);
+        }
+        
+        .info-icon {
+            font-size: var(--font-size-xxl);
+            flex-shrink: 0;
+        }
+        
+        .info-content h4 {
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xs);
+            font-weight: var(--font-weight-medium);
+        }
+        
+        .info-content p {
+            font-size: var(--font-size-base);
+            color: var(--text-primary);
+            font-weight: var(--font-weight-semibold);
+        }
+        
+        .edit-section {
+            padding: var(--spacing-xl);
+            border-top: var(--border-width) solid var(--border-color);
+            text-align: center;
+        }
+        
+        .edit-form {
+            display: none;
+            margin-top: var(--spacing-lg);
+            text-align: left;
+        }
+        
+        .edit-form.active {
+            display: block;
+        }
+        
+        .form-group {
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .form-label {
+            display: block;
+            margin-bottom: var(--spacing-sm);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+        }
+        
+        .form-input {
+            width: 100%;
+            padding: var(--spacing-md);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-fast);
+        }
+        
+        .form-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .form-actions {
+            display: flex;
+            gap: var(--spacing-md);
+            justify-content: flex-end;
+            margin-top: var(--spacing-xl);
+        }
+        
+        @media (max-width: 768px) {
+            .profile-container {
+                padding: 0 var(--spacing-md);
+            }
+            
+            .info-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .form-actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+
+</head>
+<body>
+    <!-- 返回按钮 -->
+    <div class="profile-container">
+        <a href="navigation.html" class="back-btn">
+            ← 返回导航
+        </a>
+    </div>
+
+    <!-- 页面头部 -->
+    <header class="profile-header">
+        <div class="profile-container">
+            <h1>我的信息</h1>
+            <p>个人资料展示与编辑</p>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="profile-container">
+        <div class="profile-card">
+            <!-- 头像和基本信息 -->
+            <div class="avatar-section">
+                <img id="avatar-img" class="avatar" src="" alt="头像">
+                <h2 id="nickname-display" class="nickname">访客</h2>
+                <p id="signature-display" class="signature">这个人很懒，什么都没有留下</p>
+            </div>
+
+            <!-- 详细信息网格 -->
+            <div class="info-grid">
+                <div class="info-item">
+                    <div class="info-icon">🎂</div>
+                    <div class="info-content">
+                        <h4>出生日期</h4>
+                        <p id="birth-date-display">未设置</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">🏠</div>
+                    <div class="info-content">
+                        <h4>所在城市</h4>
+                        <p id="city-display">未设置</p>
+                    </div>
+                </div>
+                
+                <div class="info-item">
+                    <div class="info-icon">📅</div>
+                    <div class="info-content">
+                        <h4>最后更新</h4>
+                        <p id="last-update-display">-</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 编辑区域 -->
+            <div class="edit-section">
+                <button id="edit-btn" class="btn">编辑个人信息</button>
+                
+                <div id="edit-form" class="edit-form">
+                    <div class="form-group">
+                        <label class="form-label" for="avatar-input">头像</label>
+                        <input type="file" id="avatar-input" accept="image/*" class="form-input">
+                        <small>支持 JPG、PNG 格式，建议尺寸 200x200px</small>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="nickname-input">昵称</label>
+                        <input type="text" id="nickname-input" class="form-input" placeholder="请输入您的昵称">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="birth-date-input">出生日期</label>
+                        <input type="date" id="birth-date-input" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="city-input">所在城市</label>
+                        <input type="text" id="city-input" class="form-input" placeholder="请输入您所在的城市">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label class="form-label" for="signature-input">个性签名</label>
+                        <textarea id="signature-input" class="form-input" rows="3" placeholder="请输入您的个性签名"></textarea>
+                    </div>
+                    
+                    <div class="form-actions">
+                        <button type="button" id="cancel-btn" class="btn btn-secondary">取消</button>
+                        <button type="button" id="save-btn" class="btn">保存</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script>
+        /**
+         * 我的页面功能模块
+         */
+        class ProfilePage {
+            constructor() {
+                this.currentData = null;
+                this.isEditing = false;
+                this.init();
+            }
+
+            /**
+             * 初始化页面
+             */
+            init() {
+                try {
+                    console.log('初始化ProfilePage...');
+                    this.loadProfileData();
+                    this.bindEvents();
+                    console.log('ProfilePage初始化完成');
+                } catch (error) {
+                    console.error('ProfilePage初始化失败:', error);
+                    showErrorMessage('个人信息页面初始化失败');
+                }
+            }
+
+            /**
+             * 加载个人资料数据
+             */
+            loadProfileData() {
+                try {
+                    // 检查 dataManager 是否存在且可用
+                    if (!window.dataManager || typeof window.dataManager.getModuleData !== 'function') {
+                        console.warn('数据管理模块未加载或不可用，使用默认数据');
+                        this.currentData = this.getDefaultProfileData();
+                    } else {
+                        try {
+                            this.currentData = window.dataManager.getModuleData('PROFILE');
+                            // 如果数据为 null 或 undefined，创建默认数据
+                            if (!this.currentData || typeof this.currentData !== 'object') {
+                                this.currentData = this.getDefaultProfileData();
+                                // 尝试保存默认数据
+                                if (typeof window.dataManager.saveModuleData === 'function') {
+                                    window.dataManager.saveModuleData('PROFILE', this.currentData);
+                                }
+                            }
+                        } catch (dataError) {
+                            console.error('获取数据失败:', dataError);
+                            this.currentData = this.getDefaultProfileData();
+                        }
+                    }
+                    
+                    console.log('加载的个人资料数据:', this.currentData);
+                    this.renderProfile();
+                } catch (error) {
+                    console.error('加载个人资料数据失败:', error);
+                    // 使用默认数据作为最后的降级方案
+                    this.currentData = this.getDefaultProfileData();
+                    this.renderProfile();
+                    this.showErrorMessage('加载个人资料失败，显示默认数据');
+                }
+            }
+            
+            /**
+             * 获取默认个人资料数据
+             * @returns {Object} 默认的个人资料数据
+             */
+            getDefaultProfileData() {
+                return {
+                    nickname: '访客',
+                    signature: '这个人很懒，什么都没有留下',
+                    birthDate: '',
+                    city: '',
+                    avatar: '',
+                    lastUpdate: new Date().toISOString()
+                };
+            }
+
+            /**
+             * 渲染个人资料
+             */
+            renderProfile() {
+                try {
+                    if (!this.currentData || typeof this.currentData !== 'object') {
+                        console.warn('没有有效的个人资料数据可渲染');
+                        this.currentData = this.getDefaultProfileData();
+                    }
+
+                    // 安全设置头像
+                    const avatarImg = document.getElementById('avatar-img');
+                    if (avatarImg) {
+                        if (this.currentData.avatar && typeof this.currentData.avatar === 'string') {
+                            avatarImg.src = this.currentData.avatar;
+                            avatarImg.style.display = 'block';
+                        } else {
+                            // 生成默认头像占位图
+                            if (window.placeholderGenerator && typeof window.placeholderGenerator.generateAvatar === 'function') {
+                                try {
+                                    avatarImg.src = window.placeholderGenerator.generateAvatar(120);
+                                    avatarImg.style.display = 'block';
+                                } catch (placeholderError) {
+                                    console.warn('生成占位头像失败:', placeholderError);
+                                    avatarImg.style.display = 'none';
+                                }
+                            } else {
+                                // 降级方案：隐藏头像
+                                avatarImg.style.display = 'none';
+                                console.warn('placeholderGenerator 不可用，隐藏头像');
+                            }
+                        }
+                    }
+
+                    // 安全设置昵称
+                    const nicknameDisplay = document.getElementById('nickname-display');
+                    if (nicknameDisplay) {
+                        const nickname = (this.currentData.nickname && typeof this.currentData.nickname === 'string') 
+                            ? this.currentData.nickname 
+                            : '访客';
+                        nicknameDisplay.textContent = nickname;
+                    }
+                    
+                    // 安全设置个性签名
+                    const signatureDisplay = document.getElementById('signature-display');
+                    if (signatureDisplay) {
+                        const signature = (this.currentData.signature && typeof this.currentData.signature === 'string') 
+                            ? this.currentData.signature 
+                            : '这个人很懒，什么都没有留下';
+                        signatureDisplay.textContent = signature;
+                    }
+                    
+                    // 安全设置出生日期
+                    const birthDateDisplay = document.getElementById('birth-date-display');
+                    if (birthDateDisplay) {
+                        if (this.currentData.birthDate && typeof this.currentData.birthDate === 'string' && this.currentData.birthDate.trim()) {
+                            try {
+                                const date = new Date(this.currentData.birthDate);
+                                if (!isNaN(date.getTime())) {
+                                    birthDateDisplay.textContent = date.toLocaleDateString('zh-CN');
+                                } else {
+                                    birthDateDisplay.textContent = '未设置';
+                                }
+                            } catch (dateError) {
+                                console.warn('日期解析失败:', dateError);
+                                birthDateDisplay.textContent = '未设置';
+                            }
+                        } else {
+                            birthDateDisplay.textContent = '未设置';
+                        }
+                    }
+                    
+                    // 安全设置城市
+                    const cityDisplay = document.getElementById('city-display');
+                    if (cityDisplay) {
+                        const city = (this.currentData.city && typeof this.currentData.city === 'string' && this.currentData.city.trim()) 
+                            ? this.currentData.city 
+                            : '未设置';
+                        cityDisplay.textContent = city;
+                    }
+                    
+                    // 安全设置最后更新时间
+                    const lastUpdateDisplay = document.getElementById('last-update-display');
+                    if (lastUpdateDisplay) {
+                        if (this.currentData.lastUpdate && typeof this.currentData.lastUpdate === 'string') {
+                            try {
+                                const date = new Date(this.currentData.lastUpdate);
+                                if (!isNaN(date.getTime())) {
+                                    lastUpdateDisplay.textContent = date.toLocaleString('zh-CN');
+                                } else {
+                                    lastUpdateDisplay.textContent = '-';
+                                }
+                            } catch (dateError) {
+                                console.warn('更新时间解析失败:', dateError);
+                                lastUpdateDisplay.textContent = '-';
+                            }
+                        } else {
+                            lastUpdateDisplay.textContent = '-';
+                        }
+                    }
+                    
+                    console.log('个人资料渲染完成');
+                } catch (error) {
+                    console.error('渲染个人资料失败:', error);
+                    this.showErrorMessage('显示个人资料失败');
+                }
+            }
+
+            /**
+             * 绑定事件监听器
+             */
+            bindEvents() {
+                const editBtn = document.getElementById('edit-btn');
+                const cancelBtn = document.getElementById('cancel-btn');
+                const saveBtn = document.getElementById('save-btn');
+                const avatarInput = document.getElementById('avatar-input');
+
+                if (editBtn) {
+                    editBtn.addEventListener('click', () => this.toggleEditMode(true));
+                }
+
+                if (cancelBtn) {
+                    cancelBtn.addEventListener('click', () => this.toggleEditMode(false));
+                }
+
+                if (saveBtn) {
+                    saveBtn.addEventListener('click', () => this.saveProfile());
+                }
+
+                if (avatarInput) {
+                    avatarInput.addEventListener('change', (e) => this.handleAvatarUpload(e));
+                }
+            }
+
+            /**
+             * 切换编辑模式
+             * @param {boolean} isEditing - 是否进入编辑模式
+             */
+            toggleEditMode(isEditing) {
+                this.isEditing = isEditing;
+                const editForm = document.getElementById('edit-form');
+                const editBtn = document.getElementById('edit-btn');
+
+                if (isEditing) {
+                    editForm.classList.add('active');
+                    editBtn.style.display = 'none';
+                    this.populateEditForm();
+                } else {
+                    editForm.classList.remove('active');
+                    editBtn.style.display = 'block';
+                }
+            }
+
+            /**
+             * 填充编辑表单
+             */
+            populateEditForm() {
+                if (!this.currentData) return;
+
+                document.getElementById('nickname-input').value = this.currentData.nickname || '';
+                document.getElementById('birth-date-input').value = this.currentData.birthDate || '';
+                document.getElementById('city-input').value = this.currentData.city || '';
+                document.getElementById('signature-input').value = this.currentData.signature || '';
+            }
+
+            /**
+             * 处理头像上传
+             * @param {Event} event - 文件选择事件
+             */
+            handleAvatarUpload(event) {
+                const file = event.target.files[0];
+                if (!file) return;
+
+                // 验证文件类型
+                if (!file.type.startsWith('image/')) {
+                    alert('请选择图片文件');
+                    return;
+                }
+
+                // 验证文件大小（限制为2MB）
+                if (file.size > 2 * 1024 * 1024) {
+                    alert('图片大小不能超过2MB');
+                    return;
+                }
+
+                const reader = new FileReader();
+                reader.onload = (e) => {
+                    // 预览头像
+                    const avatarImg = document.getElementById('avatar-img');
+                    avatarImg.src = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+
+            /**
+             * 保存个人资料
+             */
+            async saveProfile() {
+                if (!window.dataManager) {
+                    alert('数据管理模块未加载，无法保存');
+                    return;
+                }
+
+                try {
+                    // 收集表单数据
+                    const updatedData = {
+                        ...this.currentData,
+                        nickname: document.getElementById('nickname-input').value.trim(),
+                        birthDate: document.getElementById('birth-date-input').value,
+                        city: document.getElementById('city-input').value.trim(),
+                        signature: document.getElementById('signature-input').value.trim()
+                    };
+
+                    // 更新头像（如果已选择新头像）
+                    const avatarInput = document.getElementById('avatar-input');
+                    if (avatarInput.files.length > 0) {
+                        const file = avatarInput.files[0];
+                        updatedData.avatar = await this.fileToBase64(file);
+                    }
+
+                    // 验证必要字段
+                    if (!updatedData.nickname) {
+                        alert('昵称不能为空');
+                        return;
+                    }
+
+                    // 保存数据
+                    const success = window.dataManager.saveModuleData('PROFILE', updatedData);
+                    
+                    if (success) {
+                        this.currentData = updatedData;
+                        this.toggleEditMode(false);
+                        this.renderProfile();
+                        alert('个人信息保存成功！');
+                    } else {
+                        alert('保存失败，请重试');
+                    }
+                } catch (error) {
+                    console.error('保存个人资料失败:', error);
+                    alert('保存失败：' + error.message);
+                }
+            }
+
+            /**
+             * 将文件转换为base64字符串
+             * @param {File} file - 要转换的文件
+             * @returns {Promise<string>} base64字符串
+             */
+            fileToBase64(file) {
+                return new Promise((resolve, reject) => {
+                    const reader = new FileReader();
+                    reader.onload = () => resolve(reader.result);
+                    reader.onerror = reject;
+                    reader.readAsDataURL(file);
+                });
+            }
+            
+            /**
+             * 显示错误信息
+             * @param {string} message - 错误信息
+             */
+            showErrorMessage(message) {
+                try {
+                    // 尝试使用 uiManager
+                    if (window.uiManager && typeof window.uiManager.showToast === 'function') {
+                        window.uiManager.showToast(message, 'error');
+                    } else {
+                        // 降级使用 console 和 alert
+                        console.error(message);
+                        alert(message);
+                    }
+                } catch (error) {
+                    // 最后的降级方案
+                    console.error('显示错误信息失败:', error);
+                    console.error('原始错误信息:', message);
+                }
+            }
+        }
+
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                console.log('开始初始化个人信息页面...');
+                
+                // 检查依赖是否加载
+                if (window.dataManager && window.placeholderGenerator) {
+                    console.log('依赖加载完成，初始化页面...');
+                    window.profilePage = new ProfilePage();
+                } else {
+                    console.log('等待依赖加载...');
+                    // 延迟初始化，等待依赖加载完成
+                    let attempts = 0;
+                    const maxAttempts = 20;
+                    
+                    const initInterval = setInterval(() => {
+                        attempts++;
+                        console.log(`初始化尝试 ${attempts}/${maxAttempts}`);
+                        
+                        if (window.dataManager && window.placeholderGenerator) {
+                            clearInterval(initInterval);
+                            console.log('依赖加载完成，初始化页面...');
+                            window.profilePage = new ProfilePage();
+                        } else if (attempts >= maxAttempts) {
+                            clearInterval(initInterval);
+                            console.error('初始化超时，部分功能可能不可用');
+                            // 尝试直接初始化，但可能会有错误
+                            try {
+                                window.profilePage = new ProfilePage();
+                            } catch (error) {
+                                console.error('强制初始化失败:', error);
+                                showErrorMessage('页面初始化失败，请刷新页面重试');
+                            }
+                        }
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('个人信息页面初始化错误:', error);
+                showErrorMessage('页面初始化失败: ' + error.message);
+            }
+        });
+        
+        // 显示错误信息的辅助函数
+        function showErrorMessage(message) {
+            // 尝试使用 uiManager
+            if (window.uiManager) {
+                window.uiManager.showToast(message, 'error');
+            } else {
+                // 降级使用 alert
+                alert(message);
+            }
+        }
+    </script>
+</body>
+</html>

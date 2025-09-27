@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>个人成长网站 - 首页</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- 封面页面 -->
+    <div id="cover-container" class="page cover-page">
+        <div class="cover-content">
+            <h1 class="cover-title">个人成长网站</h1>
+            <p class="cover-subtitle">记录成长足迹，见证蜕变历程</p>
+            <button id="enter-btn" class="btn btn-primary btn-lg">进入网站</button>
+        </div>
+    </div>
+
+    <!-- 导航页面 -->
+    <div id="nav-page" class="page nav-page" style="display: none;">
+        <div class="nav-header">
+            <h2>个人成长中心</h2>
+            <p>选择一个模块开始探索</p>
+        </div>
+        
+        <div class="nav-grid">
+            <!-- 修改data-module属性为小写，与文件名保持一致 -->
+            <div class="nav-card" data-module="profile">
+                <div class="nav-icon">👤</div>
+                <h3>我的信息</h3>
+                <p>个人资料、头像、基本信息展示</p>
+            </div>
+            
+            <div class="nav-card" data-module="journey">
+                <div class="nav-icon">🗺️</div>
+                <h3>旅行足迹</h3>
+                <p>中国地图标记，记录去过的地方和旅行经历</p>
+            </div>
+            
+            <div class="nav-card" data-module="album">
+                <div class="nav-icon">📷</div>
+                <h3>相册回忆</h3>
+                <p>瀑布流相册，支持点赞和滚动加载</p>
+            </div>
+            
+            <div class="nav-card" data-module="reading">
+                <div class="nav-icon">📚</div>
+                <h3>读书笔记</h3>
+                <p>阅读记录、评分、笔记管理</p>
+            </div>
+            
+            <div class="nav-card" data-module="hobbies">
+                <div class="nav-icon">🎨</div>
+                <h3>兴趣爱好</h3>
+                <p>卡片式展示，详细内容页面</p>
+            </div>
+            
+            <div class="nav-card" data-module="ai-learning">
+                <div class="nav-icon">🤖</div>
+                <h3>AI学习</h3>
+                <p>记录AI学习历程，分享知识与思考</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 底部脚本 -->
+    <script src="js/main.js"></script>
+    <script>
+        // 为导航卡片添加点击事件
+        document.querySelectorAll('.nav-card').forEach(card => {
+            card.addEventListener('click', function() {
+                const module = this.getAttribute('data-module');
+                if (module) {
+                    // 处理AI学习模块的特殊情况
+                    if (module === 'ai-learning') {
+                        window.location.href = 'pet.html';
+                    } else {
+                        // 使用SPA管理器导航到模块
+                        if (window.spaManager) {
+                            window.spaManager.navigateToModule(module);
+                        } else {
+                            // 降级处理
+                            window.location.href = `${module.toLowerCase()}.html`;
+                        }
+                    }
+                }
+            });
+        });
+
+        // 降级处理：如果JavaScript未加载，使用传统链接
+        document.querySelectorAll('.nav-card').forEach(card => {
+            const module = card.getAttribute('data-module');
+            if (module) {
+                // 创建一个隐藏的链接用于降级处理
+                const link = document.createElement('a');
+                // 处理AI学习模块的特殊情况
+                if (module === 'ai-learning') {
+                    link.href = 'pet.html';
+                } else {
+                    link.href = `${module.toLowerCase()}.html`;
+                }
+                link.style.display = 'none';
+                link.className = 'fallback-link';
+                card.appendChild(link);
+            }
+        });
+    </script>
+</body>
+</html>

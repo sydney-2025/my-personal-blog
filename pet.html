@@ -1,0 +1,638 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI学习 - 个人博客</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* AI学习页面专用样式 */
+        .ai-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                rgba(239, 246, 255, 0.8) 0%, 
+                rgba(219, 234, 254, 0.9) 50%, 
+                rgba(191, 219, 254, 0.8) 100%
+            ), 
+            url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="circuit" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="%23000" opacity="0.03"/><line x1="5" y1="10" x2="15" y2="10" stroke="%23000" opacity="0.02" stroke-width="0.5"/><line x1="10" y1="5" x2="10" y2="15" stroke="%23000" opacity="0.02" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23circuit)"/></svg>');
+        }
+
+        /* 导航栏样式优化 */
+        .ai-navbar {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(239, 246, 255, 0.98) 100%
+            );
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 4px 32px rgba(59, 130, 246, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .ai-navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .ai-nav-back {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(37, 99, 235, 0.08) 100%
+            );
+            color: #2563eb;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .ai-nav-back:hover {
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.15) 0%, 
+                rgba(37, 99, 235, 0.12) 100%
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.15);
+        }
+
+        .ai-nav-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            text-align: center;
+            flex: 1;
+        }
+
+        .ai-nav-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            font-weight: 500;
+        }
+
+        .ai-nav-action:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        .ai-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .ai-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(239, 246, 255, 0.9) 100%
+            );
+            border-radius: 16px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 8px 32px rgba(59, 130, 246, 0.08);
+        }
+
+        .ai-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #2563eb 0%, #3b82f6 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .ai-search-filter {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(239, 246, 255, 0.95) 100%
+            );
+            border-radius: 12px;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.06);
+        }
+
+        .ai-search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .ai-search-box svg {
+            position: absolute;
+            left: 1rem;
+            color: #9ca3af;
+            z-index: 1;
+        }
+
+        .ai-search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .ai-search-input:focus {
+            outline: none;
+            border-color: #60a5fa;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .ai-filter-select {
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(59, 130, 246, 0.1);
+            border-radius: 12px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(239, 246, 255, 0.95) 100%
+            );
+            font-size: 1rem;
+            color: #111827;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 140px;
+        }
+
+        .ai-filter-select:focus {
+            outline: none;
+            border-color: #60a5fa;
+            box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.1);
+        }
+
+        .ai-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        /* AI学习记录卡片 */
+        .ai-card {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(239, 246, 255, 0.98) 100%
+            );
+            border-radius: 16px;
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            box-shadow: 0 4px 24px rgba(59, 130, 246, 0.08);
+            cursor: pointer;
+            position: relative;
+        }
+
+        .ai-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 16px 48px rgba(59, 130, 246, 0.15);
+            border-color: rgba(59, 130, 246, 0.2);
+        }
+
+        .ai-card-header {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            padding: 1.5rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .ai-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="circuit" width="20" height="20" patternUnits="userSpaceOnUse"><circle cx="10" cy="10" r="1" fill="white" opacity="0.1"/><line x1="5" y1="10" x2="15" y2="10" stroke="white" opacity="0.05" stroke-width="0.5"/></pattern></defs><rect width="100" height="100" fill="url(%23circuit)"/></svg>');
+        }
+
+        .ai-icon {
+            font-size: 2.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-card-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 0.5rem;
+            position: relative;
+            z-index: 1;
+        }
+
+        .ai-category {
+            background: rgba(255, 255, 255, 0.2);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .ai-difficulty {
+            background: rgba(255, 255, 255, 0.15);
+            color: white;
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 500;
+            text-align: center;
+        }
+
+        .ai-card-content {
+            padding: 1.5rem;
+        }
+
+        .ai-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.75rem;
+            line-height: 1.3;
+        }
+
+        .ai-content {
+            color: #6b7280;
+            font-size: 0.875rem;
+            line-height: 1.5;
+            margin-bottom: 1rem;
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+
+        .ai-progress-section {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ai-progress-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+        }
+
+        .ai-progress {
+            padding: 0.25rem 0.75rem;
+            border-radius: 12px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .progress-planning {
+            background: linear-gradient(135deg, rgba(156, 163, 175, 0.1) 0%, rgba(107, 114, 128, 0.05) 100%);
+            color: #6b7280;
+            border: 1px solid rgba(156, 163, 175, 0.2);
+        }
+
+        .progress-learning {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(37, 99, 235, 0.05) 100%);
+            color: #2563eb;
+            border: 1px solid rgba(59, 130, 246, 0.2);
+        }
+
+        .progress-practicing {
+            background: linear-gradient(135deg, rgba(245, 158, 11, 0.1) 0%, rgba(217, 119, 6, 0.05) 100%);
+            color: #d97706;
+            border: 1px solid rgba(245, 158, 11, 0.2);
+        }
+
+        .progress-completed {
+            background: linear-gradient(135deg, rgba(34, 197, 94, 0.1) 0%, rgba(22, 163, 74, 0.05) 100%);
+            color: #16a34a;
+            border: 1px solid rgba(34, 197, 94, 0.2);
+        }
+
+        .ai-date {
+            color: #9ca3af;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.25rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .ai-resources {
+            margin-bottom: 1rem;
+        }
+
+        .ai-resources-label {
+            color: #6b7280;
+            font-size: 0.875rem;
+            display: block;
+            margin-bottom: 0.25rem;
+        }
+
+        .ai-link {
+            color: #3b82f6;
+            text-decoration: none;
+            font-size: 0.875rem;
+            transition: color 0.3s ease;
+        }
+
+        .ai-link:hover {
+            color: #2563eb;
+            text-decoration: underline;
+        }
+
+        .ai-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .ai-action-btn {
+            flex: 1;
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 0.875rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .ai-action-btn.primary {
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+        }
+
+        .ai-action-btn.primary:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-1px);
+        }
+
+        .ai-action-btn.danger {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.1) 0%, rgba(220, 38, 38, 0.05) 100%);
+            color: #dc2626;
+            border: 1px solid rgba(239, 68, 68, 0.2);
+        }
+
+        .ai-action-btn.danger:hover {
+            background: linear-gradient(135deg, rgba(239, 68, 68, 0.15) 0%, rgba(220, 38, 38, 0.1) 100%);
+        }
+
+        .ai-empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(239, 246, 255, 0.9) 100%
+            );
+            border-radius: 16px;
+            border: 2px dashed rgba(59, 130, 246, 0.2);
+        }
+
+        .ai-empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, 
+                rgba(59, 130, 246, 0.1) 0%, 
+                rgba(37, 99, 235, 0.05) 100%
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b82f6;
+            font-size: 2rem;
+        }
+
+        .ai-empty-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .ai-empty-description {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .ai-empty-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(135deg, #3b82f6 0%, #2563eb 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(59, 130, 246, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .ai-empty-action:hover {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(59, 130, 246, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .ai-container {
+                padding: 1rem;
+            }
+
+            .ai-navbar .container {
+                padding: 0 1rem;
+            }
+
+            .ai-title {
+                font-size: 2rem;
+            }
+
+            .ai-search-filter {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .ai-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="ai-page">
+    <nav class="ai-navbar">
+        <div class="container">
+            <a href="navigation.html" class="ai-nav-back">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            <h1 class="ai-nav-title">AI学习</h1>
+            <button class="ai-nav-action" id="addAiBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                添加学习记录
+            </button>
+        </div>
+    </nav>
+
+    <div class="ai-container">
+        <div class="ai-header">
+            <h1 class="ai-title">AI学习之路</h1>
+            <p class="ai-subtitle">记录AI学习历程，分享知识与思考</p>
+        </div>
+
+        <div class="ai-search-filter">
+            <div class="ai-search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="aiSearch" class="ai-search-input" placeholder="搜索AI学习内容...">
+            </div>
+            <select class="ai-filter-select" id="aiFilter">
+                <option value="all">全部分类</option>
+                <option value="machine-learning">机器学习</option>
+                <option value="deep-learning">深度学习</option>
+                <option value="nlp">自然语言处理</option>
+                <option value="computer-vision">计算机视觉</option>
+                <option value="reinforcement-learning">强化学习</option>
+                <option value="ai-tools">AI工具</option>
+                <option value="papers">论文阅读</option>
+                <option value="projects">项目实践</option>
+                <option value="other">其他</option>
+            </select>
+        </div>
+
+        <div id="aiGrid" class="ai-grid"></div>
+
+        <div id="emptyState" class="ai-empty-state" style="display: none;">
+            <div class="ai-empty-icon">🤖</div>
+            <h3 class="ai-empty-title">开始你的AI学习之旅</h3>
+            <p class="ai-empty-description">记录第一个AI学习笔记，建立知识体系</p>
+            <button class="ai-empty-action" id="createFirstAi">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                开始学习记录
+            </button>
+        </div>
+    </div>
+
+    <!-- 添加AI学习记录模态框 -->
+    <div id="addAiModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">添加AI学习记录</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addAiForm">
+                    <div class="form-group">
+                        <label for="aiTitle">学习主题 *</label>
+                        <input type="text" id="aiTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiCategory">分类</label>
+                        <select id="aiCategory" class="form-input">
+                            <option value="machine-learning">机器学习</option>
+                            <option value="deep-learning">深度学习</option>
+                            <option value="nlp">自然语言处理</option>
+                            <option value="computer-vision">计算机视觉</option>
+                            <option value="reinforcement-learning">强化学习</option>
+                            <option value="ai-tools">AI工具</option>
+                            <option value="papers">论文阅读</option>
+                            <option value="projects">项目实践</option>
+                            <option value="other">其他</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiDifficulty">难度级别</label>
+                        <select id="aiDifficulty" class="form-input">
+                            <option value="beginner">初级</option>
+                            <option value="intermediate">中级</option>
+                            <option value="advanced">高级</option>
+                            <option value="expert">专家</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiProgress">学习进度</label>
+                        <select id="aiProgress" class="form-input">
+                            <option value="planning">计划中</option>
+                            <option value="learning">学习中</option>
+                            <option value="practicing">实践中</option>
+                            <option value="completed">已完成</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiContent">学习内容</label>
+                        <textarea id="aiContent" class="form-textarea" rows="4" placeholder="记录学习笔记、心得体会等..."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="aiResources">学习资源</label>
+                        <input type="text" id="aiResources" class="form-input" placeholder="相关资源链接或参考资料">
+                    </div>
+                    <div class="form-group">
+                        <label for="aiDate">学习日期</label>
+                        <input type="date" id="aiDate" class="form-input">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ai-learning.js"></script>
+</body>
+</html>

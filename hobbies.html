@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>兴趣爱好 - 我的个人网站</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* 兴趣爱好页面专用样式 */
+        .hobbies-page {
+            min-height: 100vh;
+            background: linear-gradient(135deg, 
+                rgba(255, 247, 237, 0.8) 0%, 
+                rgba(255, 241, 230, 0.9) 50%, 
+                rgba(255, 235, 220, 0.8) 100%
+            );
+        }
+
+        /* 导航栏样式优化 */
+        .hobbies-navbar {
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.95) 0%, 
+                rgba(255, 248, 240, 0.98) 100%
+            );
+            backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(251, 146, 60, 0.1);
+            box-shadow: 0 4px 32px rgba(251, 146, 60, 0.08);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .hobbies-navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .hobbies-nav-back {
+            display: flex;
+            align-items: center;
+            padding: 0.75rem;
+            border-radius: 12px;
+            background: linear-gradient(135deg, 
+                rgba(251, 146, 60, 0.1) 0%, 
+                rgba(217, 119, 6, 0.08) 100%
+            );
+            color: #ea580c;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            border: 1px solid rgba(251, 146, 60, 0.2);
+        }
+
+        .hobbies-nav-back:hover {
+            background: linear-gradient(135deg, 
+                rgba(251, 146, 60, 0.15) 0%, 
+                rgba(217, 119, 6, 0.12) 100%
+            );
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 146, 60, 0.15);
+        }
+
+        .hobbies-nav-title {
+            font-size: 1.75rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin: 0;
+            text-align: center;
+            flex: 1;
+        }
+
+        .hobbies-nav-action {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1rem;
+            border: none;
+            border-radius: 12px;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(251, 146, 60, 0.2);
+            font-weight: 500;
+        }
+
+        .hobbies-nav-action:hover {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 146, 60, 0.3);
+        }
+
+        .hobbies-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .hobbies-header {
+            text-align: center;
+            margin-bottom: 3rem;
+            padding: 2rem 0;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(255, 248, 240, 0.9) 100%
+            );
+            border-radius: 16px;
+            border: 1px solid rgba(251, 146, 60, 0.1);
+            box-shadow: 0 8px 32px rgba(251, 146, 60, 0.08);
+        }
+
+        .hobbies-title {
+            font-size: 2.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #ea580c 0%, #f59e0b 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.5rem;
+        }
+
+        .hobbies-subtitle {
+            font-size: 1.125rem;
+            color: #6b7280;
+            margin: 0;
+        }
+
+        .hobbies-search-filter {
+            display: grid;
+            grid-template-columns: 1fr auto;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            padding: 1.5rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(255, 248, 240, 0.95) 100%
+            );
+            border-radius: 12px;
+            border: 1px solid rgba(251, 146, 60, 0.1);
+            box-shadow: 0 4px 24px rgba(251, 146, 60, 0.06);
+        }
+
+        .hobbies-search-box {
+            position: relative;
+            display: flex;
+            align-items: center;
+        }
+
+        .hobbies-search-box svg {
+            position: absolute;
+            left: 1rem;
+            color: #9ca3af;
+            z-index: 1;
+        }
+
+        .hobbies-search-input {
+            width: 100%;
+            padding: 0.875rem 1rem 0.875rem 3rem;
+            border: 2px solid rgba(251, 146, 60, 0.1);
+            border-radius: 12px;
+            background: rgba(255, 255, 255, 0.8);
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .hobbies-search-input:focus {
+            outline: none;
+            border-color: #fb923c;
+            background: rgba(255, 255, 255, 0.95);
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
+        }
+
+        .hobbies-filter-select {
+            padding: 0.875rem 1rem;
+            border: 2px solid rgba(251, 146, 60, 0.1);
+            border-radius: 12px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.9) 0%, 
+                rgba(255, 248, 240, 0.95) 100%
+            );
+            font-size: 1rem;
+            color: #111827;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            min-width: 130px;
+        }
+
+        .hobbies-filter-select:focus {
+            outline: none;
+            border-color: #fb923c;
+            box-shadow: 0 0 0 4px rgba(251, 146, 60, 0.1);
+        }
+
+        .hobbies-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .hobbies-empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.8) 0%, 
+                rgba(255, 248, 240, 0.9) 100%
+            );
+            border-radius: 16px;
+            border: 2px dashed rgba(251, 146, 60, 0.2);
+        }
+
+        .hobbies-empty-icon {
+            width: 80px;
+            height: 80px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, 
+                rgba(251, 146, 60, 0.1) 0%, 
+                rgba(217, 119, 6, 0.05) 100%
+            );
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #f97316;
+            font-size: 2rem;
+        }
+
+        .hobbies-empty-title {
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #111827;
+            margin-bottom: 0.5rem;
+        }
+
+        .hobbies-empty-description {
+            color: #6b7280;
+            font-size: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .hobbies-empty-action {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.875rem 1.5rem;
+            background: linear-gradient(135deg, #f97316 0%, #ea580c 100%);
+            color: white;
+            text-decoration: none;
+            border-radius: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(251, 146, 60, 0.2);
+            border: none;
+            cursor: pointer;
+        }
+
+        .hobbies-empty-action:hover {
+            background: linear-gradient(135deg, #ea580c 0%, #c2410c 100%);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(251, 146, 60, 0.3);
+        }
+
+        @media (max-width: 768px) {
+            .hobbies-container {
+                padding: 1rem;
+            }
+
+            .hobbies-navbar .container {
+                padding: 0 1rem;
+            }
+
+            .hobbies-title {
+                font-size: 2rem;
+            }
+
+            .hobbies-search-filter {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .hobbies-grid {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+        }
+    </style>
+</head>
+<body class="hobbies-page">
+    <nav class="hobbies-navbar">
+        <div class="container">
+            <a href="navigation.html" class="hobbies-nav-back">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M19 12H5M12 19l-7-7 7-7"></path>
+                </svg>
+            </a>
+            <h1 class="hobbies-nav-title">兴趣爱好</h1>
+            <button class="hobbies-nav-action" id="addHobbyBtn">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <path d="M12 5v14M5 12h14"></path>
+                </svg>
+                添加爱好
+            </button>
+        </div>
+    </nav>
+
+    <div class="hobbies-container">
+        <div class="hobbies-header">
+            <h1 class="hobbies-title">我的兴趣爱好</h1>
+            <p class="hobbies-subtitle">记录和分享你的兴趣与爱好</p>
+        </div>
+
+        <div class="hobbies-search-filter">
+            <div class="hobbies-search-box">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                    <circle cx="11" cy="11" r="8"></circle>
+                    <path d="M21 21l-4.35-4.35"></path>
+                </svg>
+                <input type="text" id="hobbySearch" class="hobbies-search-input" placeholder="搜索兴趣爱好...">
+            </div>
+            <select class="hobbies-filter-select" id="hobbyFilter">
+                <option value="all">全部爱好</option>
+                <option value="art">艺术创作</option>
+                <option value="sports">体育运动</option>
+                <option value="music">音乐舞蹈</option>
+                <option value="tech">技术编程</option>
+                <option value="reading">阅读写作</option>
+                <option value="cooking">烹饪美食</option>
+                <option value="travel">旅行探索</option>
+                <option value="other">其他爱好</option>
+            </select>
+        </div>
+
+        <div id="hobbiesGrid" class="hobbies-grid"></div>
+
+        <div id="emptyState" class="hobbies-empty-state" style="display: none;">
+            <div class="hobbies-empty-icon">🎨</div>
+            <h3 class="hobbies-empty-title">暂无兴趣爱好</h3>
+            <p class="hobbies-empty-description">开始记录你的第一个兴趣爱好吧</p>
+        </div>
+    </div>
+
+    <!-- 添加兴趣爱好模态框 -->
+    <div id="addHobbyModal" class="modal" style="display: none;">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">添加兴趣爱好</h2>
+                <span class="close" id="closeModal">&times;</span>
+            </div>
+            <div class="modal-body">
+                <form id="addHobbyForm">
+                    <div class="form-group">
+                        <label for="hobbyTitle">爱好名称 *</label>
+                        <input type="text" id="hobbyTitle" class="form-input" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbyCategory">分类</label>
+                        <select id="hobbyCategory" class="form-input">
+                            <option value="art">艺术创作</option>
+                            <option value="sports">体育运动</option>
+                            <option value="music">音乐舞蹈</option>
+                            <option value="tech">技术编程</option>
+                            <option value="reading">阅读写作</option>
+                            <option value="cooking">烹饪美食</option>
+                            <option value="travel">旅行探索</option>
+                            <option value="other">其他爱好</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbyLevel">熟练程度</label>
+                        <select id="hobbyLevel" class="form-input">
+                            <option value="beginner">初学者</option>
+                            <option value="intermediate">中级</option>
+                            <option value="advanced">高级</option>
+                            <option value="expert">专家</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbyDescription">描述</label>
+                        <textarea id="hobbyDescription" class="form-textarea" rows="3"></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="hobbyStartDate">开始时间</label>
+                        <input type="date" id="hobbyStartDate" class="form-input">
+                    </div>
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" id="cancelBtn">取消</button>
+                        <button type="submit" class="btn btn-primary">保存</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/hobbies.js"></script>
+</body>
+</html>

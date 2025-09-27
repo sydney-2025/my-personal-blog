@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>旅行足迹 - 个人成长网站</title>
+    <link rel="stylesheet" href="css/main.css">
+    <style>
+        /* 旅行足迹页特定样式 */
+        .journey-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 var(--spacing-lg);
+        }
+        
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--spacing-sm);
+            color: var(--primary-color);
+            text-decoration: none;
+            padding: var(--spacing-sm) 0;
+            margin-bottom: var(--spacing-lg);
+            font-weight: var(--font-weight-medium);
+            transition: all var(--transition-normal);
+        }
+        
+        .back-btn:hover {
+            color: var(--primary-hover);
+            transform: translateX(-2px);
+        }
+        
+        .journey-header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: var(--spacing-3xl) 0;
+            text-align: center;
+            margin-bottom: var(--spacing-3xl);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .journey-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 80%, rgba(255,255,255,0.1) 0%, transparent 50%);
+            pointer-events: none;
+        }
+        
+        .journey-header h1 {
+            font-size: var(--font-size-xxl);
+            font-weight: var(--font-weight-light);
+            margin-bottom: var(--spacing-sm);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .journey-header p {
+            font-size: var(--font-size-lg);
+            opacity: 0.9;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .journey-actions {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: var(--spacing-xl);
+            flex-wrap: wrap;
+            gap: var(--spacing-md);
+        }
+        
+        .search-section {
+            display: flex;
+            gap: var(--spacing-md);
+            align-items: center;
+            flex: 1;
+            max-width: 600px;
+        }
+        
+        .search-input-group {
+            position: relative;
+            flex: 1;
+        }
+        
+        .search-input {
+            width: 100%;
+            padding: var(--spacing-md) var(--spacing-md) var(--spacing-md) 40px;
+            border: var(--border-width) solid var(--border-color);
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-base);
+            transition: all var(--transition-fast);
+            background: var(--background-primary);
+        }
+        
+        .search-input:focus {
+            outline: none;
+            border-color: var(--primary-color);
+            box-shadow: 0 0 0 3px var(--primary-light);
+        }
+        
+        .search-icon {
+            position: absolute;
+            left: var(--spacing-md);
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--text-tertiary);
+            pointer-events: none;
+        }
+        
+        .filter-select {
+            padding: var(--spacing-md);
+            border: var(--border-width) solid var(--border-color);
+            border-radius: var(--border-radius);
+            font-size: var(--font-size-base);
+            background: var(--background-primary);
+            transition: all var(--transition-fast);
+        }
+        
+        .filter-select:focus {
+            outline: none;
+            border-color: var(--primary-color);
+        }
+        
+        .journeys-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: var(--spacing-xl);
+            margin-bottom: var(--spacing-3xl);
+        }
+        
+        .journey-card {
+            background: var(--background-primary);
+            border-radius: var(--border-radius-lg);
+            box-shadow: var(--shadow-md);
+            overflow: hidden;
+            transition: all var(--transition-normal);
+            border: var(--border-width) solid var(--border-color);
+        }
+        
+        .journey-card:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-xl);
+            border-color: var(--primary-color);
+        }
+        
+        .journey-card-header {
+            height: 200px;
+            background: linear-gradient(45deg, var(--primary-color), var(--accent-color));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+        }
+        
+        .journey-card-header::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><defs><pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M 10 0 L 0 0 0 10" fill="none" stroke="rgba(255,255,255,0.1)" stroke-width="1"/></pattern></defs><rect width="100" height="100" fill="url(%23grid)" /></svg>') repeat;
+            opacity: 0.3;
+        }
+        
+        .journey-card-icon {
+            font-size: var(--font-size-3xl);
+            color: white;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .journey-card-body {
+            padding: var(--spacing-xl);
+        }
+        
+        .journey-title {
+            font-size: var(--font-size-lg);
+            font-weight: var(--font-weight-semibold);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-sm);
+            line-height: var(--line-height-tight);
+        }
+        
+        .journey-location {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-md);
+            display: flex;
+            align-items: center;
+            gap: var(--spacing-xs);
+        }
+        
+        .journey-date {
+            color: var(--text-tertiary);
+            font-size: var(--font-size-sm);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .journey-description {
+            color: var(--text-secondary);
+            font-size: var(--font-size-sm);
+            line-height: var(--line-height-normal);
+            margin-bottom: var(--spacing-lg);
+            display: -webkit-box;
+            -webkit-line-clamp: 3;
+            -webkit-box-orient: vertical;
+            overflow: hidden;
+        }
+        
+        .journey-status {
+            display: inline-block;
+            padding: var(--spacing-xs) var(--spacing-md);
+            border-radius: var(--border-radius-full);
+            font-size: var(--font-size-xs);
+            font-weight: var(--font-weight-medium);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+        
+        .status-planned {
+            background: var(--info-light);
+            color: var(--info-color);
+        }
+        
+        .status-in-progress {
+            background: var(--warning-light);
+            color: var(--warning-color);
+        }
+        
+        .status-completed {
+            background: var(--success-light);
+            color: var(--success-color);
+        }
+        
+        .journey-actions-card {
+            display: flex;
+            gap: var(--spacing-sm);
+            margin-top: var(--spacing-lg);
+            padding-top: var(--spacing-lg);
+            border-top: var(--border-width) solid var(--border-color);
+        }
+        
+        .empty-state {
+            text-align: center;
+            padding: var(--spacing-3xl);
+            background: var(--background-secondary);
+            border-radius: var(--border-radius-lg);
+            margin: var(--spacing-3xl) 0;
+        }
+        
+        .empty-icon {
+            font-size: 64px;
+            color: var(--text-tertiary);
+            margin-bottom: var(--spacing-lg);
+        }
+        
+        .empty-state h3 {
+            font-size: var(--font-size-lg);
+            color: var(--text-primary);
+            margin-bottom: var(--spacing-md);
+        }
+        
+        .empty-state p {
+            color: var(--text-secondary);
+            margin-bottom: var(--spacing-xl);
+        }
+        
+        /* 响应式设计 */
+        @media (max-width: 768px) {
+            .journey-container {
+                padding: 0 var(--spacing-md);
+            }
+            
+            .journey-actions {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            
+            .search-section {
+                flex-direction: column;
+                max-width: none;
+            }
+            
+            .journeys-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .journey-card-header {
+                height: 150px;
+            }
+        }
+        
+        @media (max-width: 480px) {
+            .journey-header {
+                padding: var(--spacing-xl) 0;
+            }
+            
+            .journey-header h1 {
+                font-size: var(--font-size-xl);
+            }
+            
+            .journey-card-body {
+                padding: var(--spacing-lg);
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回导航 -->
+    <div class="journey-container">
+        <a href="navigation.html" class="back-btn">
+            ← 返回导航
+        </a>
+    </div>
+
+    <!-- 页面头部 -->
+    <header class="journey-header">
+        <div class="journey-container">
+            <h1>🗺️ 旅行足迹</h1>
+            <p>记录美好旅程，分享精彩瞬间</p>
+        </div>
+    </header>
+
+    <!-- 主要内容 -->
+    <main class="journey-container">
+        <!-- 操作和搜索区域 -->
+        <div class="journey-actions">
+            <div class="search-section">
+                <div class="search-input-group">
+                    <svg class="search-icon" width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                    <input type="text" id="journeySearch" placeholder="搜索旅程..." class="search-input">
+                </div>
+                <select class="filter-select" id="journeyFilter">
+                    <option value="all">全部状态</option>
+                    <option value="planned">计划中</option>
+                    <option value="in-progress">进行中</option>
+                    <option value="completed">已完成</option>
+                </select>
+            </div>
+            
+            <button class="btn btn-primary" onclick="JourneyManager.showAddJourneyModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                添加旅程
+            </button>
+        </div>
+
+        <!-- 旅程卡片网格 -->
+        <div class="journeys-grid" id="journeysGrid">
+            <!-- 旅程卡片将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 空状态提示 -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                🏝️
+            </div>
+            <h3>暂无旅程记录</h3>
+            <p>点击“添加旅程”按钮开始记录你的第一次旅行</p>
+            <button class="btn btn-primary" onclick="JourneyManager.showAddJourneyModal()">添加第一个旅程</button>
+        </div>
+    </main>
+
+    <!-- 添加/编辑旅程模态框 -->
+    <div id="addJourneyModal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="JourneyManager.hideAddJourneyModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 id="modalTitle">添加旅程</h3>
+                <button class="modal-close" onclick="JourneyManager.hideAddJourneyModal()">&times;</button>
+            </div>
+            <div class="modal-body">
+                <form id="addJourneyForm" onsubmit="JourneyManager.addJourney(event)">
+                    <div class="form-group">
+                        <label for="journeyTitle">旅程标题 *</label>
+                        <input type="text" id="journeyTitle" class="form-input" required placeholder="请输入旅程标题">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="journeyLocation">目的地</label>
+                        <input type="text" id="journeyLocation" class="form-input" placeholder="请输入目的地">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="journeyDate">旅行日期</label>
+                        <input type="date" id="journeyDate" class="form-input">
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="journeyStatus">状态</label>
+                        <select id="journeyStatus" class="form-input">
+                            <option value="planned">计划中</option>
+                            <option value="in-progress">进行中</option>
+                            <option value="completed">已完成</option>
+                        </select>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="journeyDescription">旅程描述</label>
+                        <textarea id="journeyDescription" class="form-input" rows="4" placeholder="分享一些关于这次旅程的经历和感受..."></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="JourneyManager.hideAddJourneyModal()">取消</button>
+                <button type="submit" form="addJourneyForm" class="btn btn-primary">保存旅程</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div id="loadingIndicator" class="loader" style="display: none;">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>加载中...</p>
+        </div>
+    </div>
+
+    <!-- 脚本引入 -->
+    <script src="js/data-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/journey.js"></script>
+    <script>
+        // 页面加载完成后初始化
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                console.log('开始初始化旅行足迹页面...');
+                
+                // 检查依赖是否加载
+                if (window.JourneyManager && window.dataManager) {
+                    console.log('依赖加载完成，初始化页面...');
+                    window.JourneyManager.init();
+                } else {
+                    console.log('等待依赖加载...');
+                    // 延迟初始化，等待依赖加载完成
+                    let attempts = 0;
+                    const maxAttempts = 20;
+                    
+                    const initInterval = setInterval(() => {
+                        attempts++;
+                        console.log(`初始化尝试 ${attempts}/${maxAttempts}`);
+                        
+                        if (window.JourneyManager && window.dataManager) {
+                            clearInterval(initInterval);
+                            console.log('依赖加载完成，初始化页面...');
+                            window.JourneyManager.init();
+                        } else if (attempts >= maxAttempts) {
+                            clearInterval(initInterval);
+                            console.error('初始化超时，部分功能可能不可用');
+                            if (window.uiManager) {
+                                window.uiManager.showToast('页面初始化超时，请刷新页面', 'warning');
+                            }
+                        }
+                    }, 100);
+                }
+            } catch (error) {
+                console.error('旅行足迹页面初始化错误:', error);
+                if (window.uiManager) {
+                    window.uiManager.showToast('页面初始化失败: ' + error.message, 'error');
+                }
+            }
+        });
+        
+        // 全局错误处理
+        window.addEventListener('error', function(e) {
+            console.error('旅行足迹页面错误:', e.error);
+        });
+    </script>
+</body>
+</html>

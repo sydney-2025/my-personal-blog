@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>读书模块 - 我的个人网站</title>
+    <link rel="stylesheet" href="css/main.css">
+</head>
+<body>
+    <!-- 导航头部 -->
+    <header class="nav-header">
+        <button class="nav-back" onclick="window.location.href='navigation.html'">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M15.41 7.41L14 6l-6 6 6 6 1.41-1.41L10.83 12z"/>
+            </svg>
+            返回
+        </button>
+        <h1>读书模块</h1>
+        <div class="nav-actions">
+            <button class="btn btn-secondary" onclick="ReadingManager.showAddBookModal()">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M19 13h-6v6h-2v-6H5v-2h6V5h2v6h6v2z"/>
+                </svg>
+                添加书单
+            </button>
+        </div>
+    </header>
+
+    <!-- 主要内容区域 -->
+    <main class="container">
+        <!-- 搜索和筛选区域 -->
+        <div class="search-section">
+            <div class="search-input-group">
+                <input type="text" id="bookSearch" placeholder="搜索书单..." class="search-input">
+                <button class="search-btn" onclick="ReadingManager.searchBooks()">
+                    <svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor">
+                        <path d="M15.5 14h-.79l-.28-.27C15.41 12.59 16 11.11 16 9.5 16 5.91 13.09 3 9.5 3S3 5.91 3 9.5 5.91 16 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="filter-group">
+                <select id="bookFilter" class="filter-select" onchange="ReadingManager.filterBooks()">
+                    <option value="all">全部书单</option>
+                    <option value="reading">正在阅读</option>
+                    <option value="finished">已读完</option>
+                    <option value="planned">计划阅读</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- 书单列表 -->
+        <div class="books-grid" id="booksGrid">
+            <!-- 书单卡片将通过JavaScript动态生成 -->
+        </div>
+
+        <!-- 空状态提示 -->
+        <div class="empty-state" id="emptyState" style="display: none;">
+            <div class="empty-icon">
+                <svg width="64" height="64" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M18 2H6c-1.1 0-2 .9-2 2v16c0 1.1.9 2 2 2h12c1.1 0 2-.9 2-2V4c0-1.1-.9-2-2-2zM6 4h5v8l-2.5-1.5L6 12V4z"/>
+                </svg>
+            </div>
+            <h3>暂无书单</h3>
+            <p>点击"添加书单"按钮开始记录你的阅读旅程</p>
+            <button class="btn btn-primary" onclick="ReadingManager.showAddBookModal()">添加第一本书</button>
+        </div>
+    </main>
+
+    <!-- 添加书单模态框 -->
+    <div id="addBookModal" class="modal" style="display: none;">
+        <div class="modal-overlay" onclick="ReadingManager.hideAddBookModal()"></div>
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>添加新书单</h3>
+                <button class="modal-close" onclick="ReadingManager.hideAddBookModal()">×</button>
+            </div>
+            <div class="modal-body">
+                <form id="addBookForm" onsubmit="ReadingManager.addBook(event)">
+                    <div class="form-group">
+                        <label for="bookTitle">书名 *</label>
+                        <input type="text" id="bookTitle" required class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookAuthor">作者</label>
+                        <input type="text" id="bookAuthor" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookStatus">阅读状态</label>
+                        <select id="bookStatus" class="form-select">
+                            <option value="planned">计划阅读</option>
+                            <option value="reading">正在阅读</option>
+                            <option value="finished">已读完</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookProgress">阅读进度 (0-100)</label>
+                        <input type="number" id="bookProgress" min="0" max="100" value="0" class="form-input">
+                    </div>
+                    <div class="form-group">
+                        <label for="bookRating">评分 (1-5)</label>
+                        <select id="bookRating" class="form-select">
+                            <option value="">未评分</option>
+                            <option value="1">★</option>
+                            <option value="2">★★</option>
+                            <option value="3">★★★</option>
+                            <option value="4">★★★★</option>
+                            <option value="5">★★★★★</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="bookNotes">简介</label>
+                        <textarea id="bookNotes" rows="3" class="form-textarea"></textarea>
+                    </div>
+                </form>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-secondary" onclick="ReadingManager.hideAddBookModal()">取消</button>
+                <button type="submit" form="addBookForm" class="btn btn-primary">添加书单</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 加载指示器 -->
+    <div id="loadingIndicator" class="loader" style="display: none;">
+        <div class="loader-content">
+            <div class="loader-spinner"></div>
+            <p>加载中...</p>
+        </div>
+    </div>
+
+    <script src="js/data-manager.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/reading.js"></script>
+    <script>
+        // 页面加载完成后初始化读书模块
+        document.addEventListener('DOMContentLoaded', function() {
+            try {
+                console.log('开始初始化读书模块...');
+                console.log('ReadingManager 存在:', !!window.ReadingManager);
+                console.log('uiManager 存在:', !!window.uiManager);
+                console.log('dataManager 存在:', !!window.dataManager);
+                console.log('Utils 存在:', !!window.Utils);
+                
+                // 等待所有依赖加载完成
+                if (window.ReadingManager && window.uiManager && window.dataManager && window.Utils) {
+                    console.log('所有依赖已加载，开始初始化...');
+                    window.ReadingManager.init();
+                    console.log('读书模块初始化完成');
+                } else {
+                    console.log('部分依赖未加载，延迟初始化...');
+                    // 如果依赖未加载完成，等待一下再初始化
+                    let attempts = 0;
+                    const maxAttempts = 10;
+                    
+                    const initInterval = setInterval(() => {
+                        attempts++;
+                        console.log(`初始化尝试 ${attempts}/${maxAttempts}`);
+                        
+                        if (window.ReadingManager && window.uiManager) {
+                            clearInterval(initInterval);
+                            console.log('依赖加载完成，开始初始化...');
+                            window.ReadingManager.init();
+                        } else if (attempts >= maxAttempts) {
+                            clearInterval(initInterval);
+                            console.error('初始化超时，部分功能可能不可用');
+                            if (window.uiManager) {
+                                window.uiManager.showToast('初始化超时，请刷新页面', 'warning');
+                            }
+                        }
+                    }, 200);
+                }
+            } catch (error) {
+                console.error('读书模块初始化错误:', error);
+                if (window.uiManager) {
+                    window.uiManager.showToast('读书模块初始化失败', 'error');
+                }
+            }
+        });
+        
+        // 添加全局错误处理
+        window.addEventListener('error', function(e) {
+            console.error('页面错误:', e.error);
+        });
+    </script>
+</body>
+</html>
